@@ -29,7 +29,23 @@ This final chapter reviews the Laravel course vocabulary and provides a practica
 - Vite: the frontend asset development server and build tool.
 - WebSocket: a persistent two-way connection used for real-time communication.
 
-## 2. Review questions
+## 2. Practice exercises
+
+1. Explain a Laravel request path from route matching to the final HTML response.
+2. List the minimum protections for a create form that writes a database record.
+3. Explain how you would find and fix an N+1 query.
+4. Name a safe test for a private API endpoint.
+5. A production deployment fails after a schema change. Name the evidence and recovery steps you would check first.
+
+### Exercise answers
+
+1. The router matches the method and path, middleware runs, a controller coordinates the action, models/services access data, and a Blade view is rendered into the response.
+2. Validate input, include CSRF protection for a browser form, authenticate where required, authorize the action, and persist only validated fields.
+3. Inspect query counts, eager load the needed relationships, compare query count and response time, and verify the page still returns the intended data.
+4. Use a feature test with an authenticated user and assert both allowed and denied access; use a fake for any external dependency.
+5. Check release logs, exception details, current migration state, database backups, and the rollback plan. Avoid rerunning destructive changes until the environment and data state are confirmed.
+
+## 3. Review questions
 
 1. How do a route, controller, model, and view work together?
 2. Why should Blade's escaped output be the default for text?
@@ -102,3 +118,4 @@ For a personal task manager, authenticated resource routes call a TaskController
 - [Laravel documentation](https://laravel.com/docs/13.x)
 - [Laravel deployment](https://laravel.com/docs/13.x/deployment)
 - [Laravel testing](https://laravel.com/docs/13.x/testing)
+
